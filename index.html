@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethical Climate Survey</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #0F6E56;
+    --purple: #7F77DD;
+    --coral: #D85A30;
+    --blue: #378ADD;
+    --amber: #BA7517;
+    --gray-50: #F8F8F7;
+    --gray-100: #EFEFED;
+    --gray-200: #D3D1C7;
+    --gray-400: #888780;
+    --gray-700: #444441;
+    --gray-900: #1a1a19;
+    --text: #1a1a19;
+    --text-muted: #5F5E5A;
+    --text-faint: #888780;
+    --border: rgba(0,0,0,0.12);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--gray-50);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  /* Header */
+  .survey-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .survey-header h1 {
+    font-size: 1.5rem;
+    font-weight: normal;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .survey-header p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-family: 'Helvetica Neue', sans-serif;
+    line-height: 1.6;
+  }
+
+  /* Progress */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.75rem;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 3px;
+    background: var(--gray-200);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-label {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    color: var(--text-faint);
+    white-space: nowrap;
+  }
+
+  /* Section */
+  .sec-eyebrow {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 0.35rem;
+  }
+
+  .sec-title {
+    font-size: 1.25rem;
+    font-weight: normal;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .sec-desc {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Items */
+  .item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .item-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 0.85rem;
+  }
+
+  .likert {
+    display: flex;
+    gap: 5px;
+  }
+
+  .likert-opt { flex: 1; text-align: center; }
+  .likert-opt input { display: none; }
+
+  .likert-opt label {
+    display: block;
+    padding: 5px 2px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    color: var(--text-faint);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+    user-select: none;
+  }
+
+  .likert-opt input:checked + label {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+
+  .likert-opt label:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .likert-ends {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    color: var(--text-faint);
+    margin-top: 5px;
+    padding: 0 2px;
+  }
+
+  /* Navigation */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+  }
+
+  .btn {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    padding: 9px 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+
+  .btn:hover { background: var(--gray-50); }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+
+  .btn-primary {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+
+  .warn {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: #993C1D;
+    background: #FAECE7;
+    border: 1px solid #F0997B;
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-top: 0.75rem;
+    display: none;
+  }
+
+  /* ---- REPORT ---- */
+  #report-view { display: none; }
+
+  .report-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .report-header h1 {
+    font-size: 1.5rem;
+    font-weight: normal;
+    margin-bottom: 0.3rem;
+  }
+
+  .report-header p {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .dim-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .dim-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+  }
+
+  .dim-name {
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--text);
+  }
+
+  .dim-score {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+  }
+
+  .dim-denom {
+    font-size: 0.75rem;
+    color: var(--text-faint);
+    font-weight: normal;
+  }
+
+  .bar-track {
+    height: 5px;
+    background: var(--gray-100);
+    border-radius: 3px;
+    margin-bottom: 0.6rem;
+  }
+
+  .bar-fill {
+    height: 5px;
+    border-radius: 3px;
+  }
+
+  .dim-interp {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .ai-box {
+    background: var(--gray-50);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    margin: 1.5rem 0;
+  }
+
+  .ai-eyebrow {
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 0.6rem;
+  }
+
+  .ai-text {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  .report-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Helvetica Neue', sans-serif;
+    font-size: 13px;
+    padding: 9px 18px;
+    border: 1px solid var(--teal);
+    border-radius: var(--radius-sm);
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.12s;
+  }
+
+  .btn-download:hover { background: #9FE1CB; }
+
+  .loading-pulse {
+    display: inline-block;
+    color: var(--text-faint);
+    font-style: italic;
+  }
+
+  .loading-pulse::after {
+    content: '';
+    animation: ldots 1.4s infinite;
+  }
+
+  @keyframes ldots {
+    0%   { content: '.'; }
+    33%  { content: '..'; }
+    66%  { content: '...'; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- SURVEY VIEW -->
+  <div id="survey-view">
+    <div class="survey-header">
+      <h1>Ethical Climate Survey</h1>
+      <p>Victor &amp; Cullen's Ethical Climate Questionnaire · 20 items · approximately 5 minutes</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+      <div class="progress-label" id="prog-label">1 of 5</div>
+    </div>
+
+    <div class="sec-eyebrow" id="sec-eyebrow">Section 1</div>
+    <div class="sec-title" id="sec-title"></div>
+    <div class="sec-desc" id="sec-desc"></div>
+
+    <div id="items"></div>
+
+    <div class="warn" id="warn">Please answer all questions before continuing.</div>
+
+    <div class="nav">
+      <button class="btn" id="btn-back" onclick="goBack()" disabled>Back</button>
+      <button class="btn btn-primary" id="btn-next" onclick="goNext()">Next</button>
+    </div>
+  </div>
+
+  <!-- REPORT VIEW -->
+  <div id="report-view">
+    <div class="report-header">
+      <h1>Your ethical climate profile</h1>
+      <p>Victor &amp; Cullen Ethical Climate Questionnaire · scores 0–6</p>
+    </div>
+
+    <div id="dims"></div>
+
+    <div class="ai-box">
+      <div class="ai-eyebrow">Personalised interpretation</div>
+      <div class="ai-text" id="ai-text"><span class="loading-pulse">Generating your report</span></div>
+    </div>
+
+    <div class="report-actions">
+      <button class="btn-download" onclick="downloadReport()">
+        &#8595; Download report (HTML)
+      </button>
+      <button class="btn" onclick="restart()">Start over</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const SECTIONS = [
+  {
+    id: 'caring', title: 'Caring climate', color: '#1D9E75',
+    desc: 'These items explore the extent to which concern for others — colleagues, clients, and the wider community — shapes decisions in your organisation.',
+    items: [
+      'In this organisation, our major concern is what is best for everyone in the firm.',
+      'In this organisation, people are expected to comply with the law and professional standards over and above other considerations.',
+      'In this organisation, employees are expected to follow their own personal and moral beliefs.',
+      'In this organisation, the most important concern is the good of all the people in the firm.'
+    ]
+  },
+  {
+    id: 'rules', title: 'Rules and codes climate', color: '#7F77DD',
+    desc: 'These items explore the degree to which rules, professional codes, and standard procedures guide conduct.',
+    items: [
+      'In this organisation, people are expected to strictly follow legal and professional standards.',
+      'In this organisation, everyone is expected to adhere to professional standards and codes of conduct.',
+      'Successful people in this organisation go by the book and follow established procedures.',
+      'In this organisation, the law and professional codes take precedence over personal judgment.'
+    ]
+  },
+  {
+    id: 'instrumental', title: 'Instrumental climate', color: '#D85A30',
+    desc: 'These items explore the extent to which self-interest and organisational efficiency shape how people behave.',
+    items: [
+      'In this organisation, people protect their own interests above other considerations.',
+      'The most efficient way is always the right way in this organisation.',
+      'In this organisation, people are mostly out for themselves.',
+      'In this organisation, it is expected that you will always do what is right for the organisation financially.'
+    ]
+  },
+  {
+    id: 'independence', title: 'Independence climate', color: '#378ADD',
+    desc: 'These items explore whether individuals rely on their own moral compass rather than rules or group norms.',
+    items: [
+      'In this organisation, each person is expected to decide what is right or wrong on their own.',
+      'In this organisation, people are free to decide for themselves what is right or wrong.',
+      'In this organisation, individuals are expected to make their own decisions about what is ethical.',
+      'Each person in this organisation decides for themselves what is right and wrong.'
+    ]
+  },
+  {
+    id: 'efficiency', title: 'Efficiency climate', color: '#BA7517',
+    desc: 'These items explore whether productivity and operational goals take precedence over ethical considerations.',
+    items: [
+      'In this organisation, the major consideration is whether a decision interferes with efficiency.',
+      'In this organisation, people are primarily concerned with performance and results.',
+      'Efficiency is the primary concern, above ethics, in this organisation.',
+      'In this organisation, getting the job done is the top priority, whatever it takes.'
+    ]
+  }
+];
+
+const INTERP = {
+  caring:      { high: 'A strong caring orientation is evident — collective wellbeing routinely shapes decisions. This is associated with higher trust and lower misconduct rates.', mid: 'A moderate caring orientation: concern for others is present but inconsistent across the organisation.', low: 'The caring orientation is weak. Collective wellbeing plays little role in everyday decisions.' },
+  rules:       { high: 'Rules and professional codes play a central, consistent role. This reduces misconduct risk but may sometimes produce formalistic responses to complex dilemmas.', mid: 'Rules provide some guidance but are not consistently enforced. Conduct varies across teams.', low: 'Formal rules and codes play little role. This may indicate weak compliance cultures or informal norms overriding standards.' },
+  instrumental:{ high: 'Self-interest and organisational self-preservation are significant drivers — a notable ethical risk factor associated with rationalised misconduct.', mid: 'Instrumental considerations play a moderate role, balanced against other values.', low: 'Self-interest appears to play a limited role — generally a positive indicator.' },
+  independence:{ high: 'Individuals rely heavily on personal moral judgment. This can support principled dissent but also makes conduct more variable and harder to regulate.', mid: 'Personal moral reasoning plays a moderate role alongside guidance from rules and colleagues.', low: 'Personal moral judgment plays little independent role; conduct is shaped more by external constraints.' },
+  efficiency:  { high: 'Productivity and results appear to take precedence over ethical deliberation — a significant risk factor for corner-cutting under pressure.', mid: 'Efficiency is important but not overriding; ethical considerations enter alongside performance expectations.', low: 'Results-at-any-cost appears limited — generally a positive indicator.' }
+};
+
+let cur = 0, answers = {}, aiReport = '';
+
+function render() {
+  const s = SECTIONS[cur];
+  document.getElementById('sec-eyebrow').textContent = `Section ${cur+1} of ${SECTIONS.length}`;
+  document.getElementById('sec-title').textContent = s.title;
+  document.getElementById('sec-desc').textContent = s.desc;
+  document.getElementById('prog-label').textContent = `${cur+1} of ${SECTIONS.length}`;
+  document.getElementById('progress').style.width = `${(cur / SECTIONS.length) * 100}%`;
+  document.getElementById('warn').style.display = 'none';
+  document.getElementById('btn-back').disabled = cur === 0;
+  document.getElementById('btn-next').textContent = cur === SECTIONS.length - 1 ? 'See my results' : 'Next';
+
+  const el = document.getElementById('items');
+  el.innerHTML = s.items.map((txt, i) => {
+    const key = `${s.id}_${i}`;
+    const saved = answers[key];
+    return `<div class="item">
+      <div class="item-text">${txt}</div>
+      <div class="likert">${[0,1,2,3,4,5,6].map(v =>
+        `<div class="likert-opt">
+          <input type="radio" name="${key}" id="${key}_${v}" value="${v}" ${saved===v?'checked':''}>
+          <label for="${key}_${v}">${v}</label>
+        </div>`).join('')}
+      </div>
+      <div class="likert-ends"><span>Never true</span><span>Always true</span></div>
+    </div>`;
+  }).join('');
+}
+
+function saveAnswers() {
+  let all = true;
+  SECTIONS[cur].items.forEach((_, i) => {
+    const key = `${SECTIONS[cur].id}_${i}`;
+    const sel = document.querySelector(`input[name="${key}"]:checked`);
+    if (sel) answers[key] = parseInt(sel.value);
+    else all = false;
+  });
+  return all;
+}
+
+function goNext() {
+  if (!saveAnswers()) { document.getElementById('warn').style.display='block'; return; }
+  if (cur < SECTIONS.length - 1) { cur++; render(); window.scrollTo(0,0); }
+  else showReport();
+}
+
+function goBack() { if (cur > 0) { cur--; render(); } }
+
+function restart() {
+  answers = {}; cur = 0; aiReport = '';
+  document.getElementById('report-view').style.display = 'none';
+  document.getElementById('survey-view').style.display = 'block';
+  render();
+}
+
+function score(id) {
+  const s = SECTIONS.find(s => s.id === id);
+  let t = 0;
+  s.items.forEach((_, i) => { t += (answers[`${id}_${i}`] || 0); });
+  return parseFloat((t / s.items.length).toFixed(2));
+}
+
+function level(v) { return v >= 4 ? 'high' : v >= 2 ? 'mid' : 'low'; }
+
+function showReport() {
+  document.getElementById('survey-view').style.display = 'none';
+  document.getElementById('report-view').style.display = 'block';
+  document.getElementById('progress').style.width = '100%';
+
+  const scores = {};
+  SECTIONS.forEach(s => { scores[s.id] = score(s.id); });
+
+  const dimsEl = document.getElementById('dims');
+  dimsEl.innerHTML = SECTIONS.map(s => {
+    const v = scores[s.id];
+    const pct = Math.round((v/6)*100);
+    const interp = INTERP[s.id][level(v)];
+    return `<div class="dim-card">
+      <div class="dim-row">
+        <div class="dim-name">${s.title}</div>
+        <div class="dim-score" style="color:${s.color}">${v.toFixed(1)}<span class="dim-denom"> / 6</span></div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${s.color}"></div></div>
+      <div class="dim-interp">${interp}</div>
+    </div>`;
+  }).join('');
+
+  fetchAI(scores);
+}
+
+async function fetchAI(scores) {
+  const lines = SECTIONS.map(s => `${s.title}: ${scores[s.id].toFixed(1)}/6`).join('\n');
+  const prompt = `You are an expert in organisational ethics and professional climate research. A user has completed the Victor & Cullen Ethical Climate Questionnaire (ECQ). Their scores across the five dimensions are:\n\n${lines}\n\nScores are on a 0–6 scale. Write a concise, personalised plain-English paragraph (4–6 sentences) that:\n- Identifies the dominant ethical climate features from these specific scores\n- Notes any notable tensions or contradictions in the profile\n- Offers one practical reflection about what this profile might mean in practice\n- Uses a thoughtful, non-judgmental professional tone\n\nDo not repeat the scores as numbers. Write as a coherent paragraph, not bullet points.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 400,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    aiReport = data.content?.find(b => b.type === 'text')?.text || '';
+    document.getElementById('ai-text').textContent = aiReport || 'Unable to generate interpretation.';
+  } catch(e) {
+    aiReport = '';
+    document.getElementById('ai-text').textContent = 'Could not reach the AI service. Please review the dimension scores above.';
+  }
+}
+
+function downloadReport() {
+  const scores = {};
+  SECTIONS.forEach(s => { scores[s.id] = score(s.id); });
+  const date = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+
+  const rows = SECTIONS.map(s => {
+    const v = scores[s.id]; const pct = Math.round((v/6)*100);
+    return `<tr>
+      <td style="padding:10px 12px;font-size:14px;border-bottom:1px solid #eee;">${s.title}</td>
+      <td style="padding:10px 12px;font-size:14px;color:${s.color};font-weight:500;border-bottom:1px solid #eee;white-space:nowrap;">${v.toFixed(1)} / 6</td>
+      <td style="padding:10px 12px;border-bottom:1px solid #eee;min-width:120px;">
+        <div style="height:6px;background:#eee;border-radius:3px;"><div style="height:6px;width:${pct}%;background:${s.color};border-radius:3px;"></div></div>
+      </td>
+      <td style="padding:10px 12px;font-size:13px;color:#5F5E5A;border-bottom:1px solid #eee;">${INTERP[s.id][level(v)]}</td>
+    </tr>`;
+  }).join('');
+
+  const aiSection = aiReport
+    ? `<div style="background:#f8f8f7;border:1px solid #e0e0dc;border-radius:8px;padding:20px 24px;margin-top:28px;">
+         <div style="font-family:Helvetica,sans-serif;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#888;margin-bottom:10px;">Personalised interpretation</div>
+         <p style="font-family:Georgia,serif;font-size:15px;line-height:1.8;color:#1a1a19;margin:0;">${aiReport}</p>
+       </div>` : '';
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ethical Climate Report — ${date}</title>
+<style>
+  body { font-family: Georgia, serif; background: #fff; color: #1a1a19; margin: 0; padding: 40px; max-width: 740px; margin: 0 auto; }
+  h1 { font-size: 24px; font-weight: normal; margin-bottom: 4px; }
+  .sub { font-family: Helvetica, sans-serif; font-size: 13px; color: #888; margin-bottom: 32px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th { font-family: Helvetica, sans-serif; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #888; text-align: left; padding: 8px 12px; border-bottom: 2px solid #eee; }
+  .footer { margin-top: 40px; font-family: Helvetica, sans-serif; font-size: 11px; color: #aaa; border-top: 1px solid #eee; padding-top: 16px; }
+  @media print { body { padding: 20px; } }
+</style>
+</head>
+<body>
+<h1>Ethical climate profile</h1>
+<p class="sub">Victor &amp; Cullen Ethical Climate Questionnaire &nbsp;·&nbsp; ${date}</p>
+<table>
+  <thead><tr>
+    <th>Dimension</th><th>Score</th><th style="min-width:100px;">Profile</th><th>Interpretation</th>
+  </tr></thead>
+  <tbody>${rows}</tbody>
+</table>
+${aiSection}
+<div class="footer">Generated using the Victor &amp; Cullen (1987) Ethical Climate Questionnaire. Scores 0–6: low (0–1.9), moderate (2–3.9), high (4–6).</div>
+</body>
+</html>`;
+
+  const blob = new Blob([html], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ethical-climate-report-${date.replace(/\s/g,'-')}.html`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+render();
+</script>
+</body>
+</html>
